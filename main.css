@@ -1,79 +1,199 @@
-body{
-    font-family: Roboto,sans-serif;
+/* Variáveis CSS para facilitar a manutenção e padronização */
+:root {
+    --primary-color: #eb700c; /* Laranja principal */
+    --secondary-color: #1b1a1a; /* Preto/Cinza escuro */
+    --light-bg: #f8f9fa; /* Fundo claro */
+    --dark-bg: #212529; /* Fundo escuro para seções */
+    --text-light: #ffffff;
+    --text-dark: #343a40;
 }
 
-.navbar{
-    background-color: #1b1a1a;
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--light-bg);
+    color: var(--text-dark);
 }
 
-#cabecalho .nav .nav-link.active,
-.btn-primary  {
-    background-color: #eb700c;
-    color: #fffcfc;
-    border: none;
+/* 1. Modernização do Cabeçalho (Header) */
+#cabecalho {
+    background-color: var(--dark-bg) !important; /* Fundo escuro mais moderno */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Sombra sutil */
 }
 
-#cabecalho .nav .nav-link.active:hover,
-.btn-primary:hover {
-    background-color: #fffcfc;
-    color: #eb700c;
-    border: none;
+#cabecalho .navbar-brand {
+    color: var(--primary-color);
+    font-weight: 700;
+    transition: color 0.3s ease;
 }
 
-#cabecalho .nav .nav-link,
-.navbar-brand,
-.navbar-brand:hover{
-    color: #eb700c;
+#cabecalho .navbar-brand:hover {
+    color: var(--text-light);
+}
+
+#cabecalho .nav .nav-link {
+    color: var(--text-light);
+    font-weight: 500;
+    transition: color 0.3s ease, background-color 0.3s ease;
+    border-radius: 0.3rem;
+}
+
+#cabecalho .nav .nav-link:hover {
+    color: var(--primary-color);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+#cabecalho .nav .nav-link.active {
+    background-color: var(--primary-color);
+    color: var(--text-light);
 }
 
 .navbar-toggler {
-    background-color: #eb700c;
+    background-color: var(--primary-color);
+    border: none;
 }
 
+/* 2. Estilos de Títulos e Cores */
 .section-title {
     font-family: "Roboto", sans-serif;
-    font-weight: 500;
-    font-style: italic;
+    font-weight: 700; /* Mais impacto */
+    font-style: normal; /* Removendo itálico para um look mais limpo */
+    margin-bottom: 1.5rem;
 }
 
-.text-colored{
-    color: #eb700c;
+.text-colored {
+    color: var(--primary-color);
 }
 
-.social-links li{
-    list-style: none; 
-    display: inline; 
+/* 3. Modernização de Botões (Baseado em Bootstrap) */
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem; /* Bordas mais arredondadas */
+    transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
-.social-links a{
-    text-decoration: none; 
+.btn-primary:hover {
+    background-color: #d4630b; /* Um tom um pouco mais escuro no hover */
+    color: var(--text-light);
+    transform: translateY(-2px); /* Efeito sutil de elevação */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-footer {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    border-bottom: #1b1a1a solid 25px;
+/* 4. Estilos de Seções e Conteúdo */
+section {
+    padding: 4rem 0; /* Mais espaçamento vertical */
 }
 
-.maps {
-    max-width: 100%; /* opcional, para garantir responsividade */
+/* Estilo para a seção de Serviços */
+#servicos {
+    background-color: var(--light-bg);
 }
 
+#servicos .col-md-4 {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    padding: 1rem;
+    border-radius: 0.5rem;
+}
+
+#servicos .col-md-4:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+    background-color: var(--text-light);
+}
+
+#servicos img {
+    border-radius: 0.5rem !important;
+    height: 200px; /* Altura fixa para uniformidade */
+    object-fit: cover;
+}
+
+/* 5. Modernização do Carrossel (Hero Section) */
 #carousel_border {
-    border-bottom: #1b1a1a solid 1px;
+    border-bottom: none; /* Removendo a borda desnecessária */
 }
 
-@media (max-width: 767px) {  /*para ajustar o tamanho da imagem do carosel no celular*/
-    .carousel-item img{
-        height: 100px; /*limitou a altura da imagem em 280px*/
+.carousel-item img {
+    max-height: 500px; /* Limite de altura para desktop */
+    object-fit: cover;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 50%;
+    padding: 1.5rem;
+}
+
+/* 6. Estilos de Formulário e Contato */
+#contato .form-label {
+    font-weight: 600 !important;
+    color: var(--text-dark) !important; /* Cor mais escura para melhor leitura */
+}
+
+#contato .form-control {
+    border-radius: 0.3rem;
+    border: 1px solid #ced4da;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#contato .form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(235, 112, 12, 0.25);
+}
+
+/* 7. Modernização do Rodapé (Footer) */
+footer {
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    padding: 2rem 0;
+    display: block; /* Para controlar melhor o layout */
+    text-align: center;
+    border-bottom: none; /* Removendo a borda */
+}
+
+footer .maps {
+    padding: 1rem;
+}
+
+footer h4 {
+    color: var(--primary-color);
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+footer iframe {
+    border-radius: 0.5rem;
+    max-width: 100%;
+    height: 300px; /* Altura fixa para o mapa */
+}
+
+/* 8. Responsividade Aprimorada */
+@media (max-width: 767px) {
+    .carousel-item img {
+        height: 200px; /* Aumentando a altura para mobile */
     }
-    .carousel-indicators{
-        display: none;
+    
+    #sobre .row {
+        text-align: center;
+    }
+
+    #sobre .col-md-5 {
+        margin-bottom: 1rem;
+    }
+
+    #contato .col-md-6 {
+        margin-bottom: 2rem;
     }
 }
 
+/* Estilos originais que ainda são necessários */
+.social-links li {
+    list-style: none;
+    display: inline;
+}
 
-
-
+.social-links a {
+    text-decoration: none;
+}
